@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAVORA | Executive Control</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #123c2e, #07130f 65%);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    padding: 35px 28px;
+    background: rgba(12, 31, 24, 0.95);
+    border: 1px solid rgba(26, 180, 119, 0.3);
+    border-radius: 25px;
+    box-shadow: 0 0 50px rgba(0, 180, 110, 0.12);
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: #08a66c;
+}
+
+.tagline {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #9ab7a9;
+    margin-top: 7px;
+}
+
+/* ROBOT */
+
+.robot-area {
+    height: 215px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.robot {
+    position: relative;
+    width: 150px;
+    height: 160px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.robot-head {
+    position: absolute;
+    width: 125px;
+    height: 105px;
+    left: 12px;
+    top: 5px;
+    background: linear-gradient(145deg, #1ca879, #075238);
+    border: 3px solid #49dba6;
+    border-radius: 35px 35px 42px 42px;
+    box-shadow: 0 0 30px rgba(22, 210, 139, 0.3);
+}
+
+.robot-face {
+    position: absolute;
+    inset: 18px 13px;
+    background: #071b14;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 23px;
+}
+
+.eye {
+    width: 15px;
+    height: 20px;
+    background: #45ffc0;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #45ffc0;
+    animation: blink 4s infinite;
+}
+
+.robot-ear {
+    position: absolute;
+    width: 13px;
+    height: 35px;
+    top: 40px;
+    background: #0b8259;
+    border: 2px solid #48dca6;
+    border-radius: 10px;
+}
+
+.left-ear { left: 0; }
+.right-ear { right: 0; }
+
+.robot-body {
+    position: absolute;
+    width: 105px;
+    height: 45px;
+    bottom: 0;
+    left: 22px;
+    background: linear-gradient(145deg, #16845c, #071b14);
+    border: 2px solid #37c995;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.robot-body span {
+    color: white;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes blink {
+    0%, 45%, 50%, 100% { transform: scaleY(1); }
+    47%, 49% { transform: scaleY(0.1); }
+}
+
+/* WELCOME TEXT */
+
+h1 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.description {
+    color: #c2d7cc;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.ready {
+    color: #38d99e;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 12px 0 25px;
+}
+
+.verify-title {
+    font-size: 16px;
+    margin-bottom: 17px;
+    color: #dcebe3;
+}
+
+/* BUTTONS */
+
+.role-button {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #15976b;
+    background: #087f5b;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 13px;
+    transition: 0.25s;
+}
+
+.role-button:hover {
+    background: #0ca978;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 200, 130, 0.2);
+}
+
+.role-button.secondary {
+    background: transparent;
+    border: 1px solid #49836b;
+}
+
+.role-button.secondary:hover {
+    background: #174a36;
+}
+
+.status {
+    display: none;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: #123b2b;
+    color: #a9f0ce;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #789688;
+    font-size: 11px;
+}
+
+@media(max-width: 400px) {
+    .container { padding: 28px 18px; }
+    h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        CRAV<span>ORA</span>
+    </div>
+
+    <div class="tagline">
+        EXECUTIVE CONTROL
+    </div>
+
+    <!-- CRAVORA AI ROBOT -->
+
+    <div class="robot-area">
+        <div class="robot">
+
+            <div class="robot-ear left-ear"></div>
+            <div class="robot-ear right-ear"></div>
+
+            <div class="robot-head">
+                <div class="robot-face">
+                    <div class="eye"></div>
+                    <div class="eye"></div>
+                </div>
+            </div>
+
+            <div class="robot-body">
+                <span>CRAVORA</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- GREETING -->
+
+    <h1 id="greeting">Good morning, Founder!</h1>
+
+    <p class="description">
+        Welcome to CRAVORA Executive Control.
+    </p>
+
+    <div class="ready">
+        Your command centre is ready.
+    </div>
+
+    <!-- ACCOUNT VERIFICATION -->
+
+    <div class="verify-title">
+        Verify your account as:
+    </div>
+
+    <button class="role-button" onclick="selectRole('Founder')">
+        Founder
+    </button>
+
+    <button class="role-button secondary"
+            onclick="selectRole('Co-founder')">
+        Co-founder
+    </button>
+
+    <div class="status" id="status"></div>
+
+    <div class="footer">
+        SECURE EXECUTIVE ACCESS<br>
+        CRAVORA © 2026
+    </div>
+
+</div>
+
+<script>
+
+// Indian local time greeting
+
+function updateGreeting() {
+
+    const now = new Date();
+
+    const hour = Number(
+        new Intl.DateTimeFormat("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "numeric",
+            hourCycle: "h23"
+        }).format(now)
+    );
+
+    let greeting;
+
+    if (hour < 12) {
+        greeting = "Good morning, Founder!";
+    } 
+    else if (hour < 16) {
+        greeting = "Good afternoon, Founder!";
+    } 
+    else {
+        greeting = "Good evening, Founder!";
+    }
+
+    document.getElementById("greeting").textContent =
+        greeting;
+}
+
+// Role selection
+
+function selectRole(role) {
+
+    const status = document.getElementById("status");
+
+    status.style.display = "block";
+
+    status.textContent =
+        role + " selected. Your secure identity verification will begin here.";
+
+}
+
+updateGreeting();
+
+</script>
+
+</body>
+</html>
