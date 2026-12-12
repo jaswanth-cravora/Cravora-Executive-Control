@@ -4,345 +4,209 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CRAVORA | Executive Control</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+* { margin:0; padding:0; box-sizing:border-box; }
 body {
-    min-height: 100vh;
-    background: radial-gradient(circle at top, #123c2e, #07130f 65%);
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+ min-height:100vh; background:radial-gradient(circle at top,#123c2e,#07130f 65%);
+ color:white; font-family:Arial,sans-serif; display:flex; align-items:center;
+ justify-content:center; padding:20px;
 }
-
 .container {
-    width: 100%;
-    max-width: 480px;
-    text-align: center;
-    padding: 35px 28px;
-    background: rgba(12, 31, 24, 0.95);
-    border: 1px solid rgba(26, 180, 119, 0.3);
-    border-radius: 25px;
-    box-shadow: 0 0 50px rgba(0, 180, 110, 0.12);
+ width:100%; max-width:480px; text-align:center; padding:35px 28px;
+ background:rgba(12,31,24,.95); border:1px solid rgba(26,180,119,.3);
+ border-radius:25px; box-shadow:0 0 50px rgba(0,180,110,.12);
 }
-
-.logo {
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 4px;
-}
-
-.logo span {
-    color: #08a66c;
-}
-
-.tagline {
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: #9ab7a9;
-    margin-top: 7px;
-}
-
-/* ROBOT */
-
-.robot-area {
-    height: 215px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 20px 0;
-}
-
-.robot {
-    position: relative;
-    width: 150px;
-    height: 160px;
-    animation: float 3s ease-in-out infinite;
-}
-
+.logo { font-size:34px; font-weight:900; letter-spacing:4px; }
+.logo span { color:#08a66c; }
+.tagline { font-size:10px; letter-spacing:4px; color:#9ab7a9; margin-top:7px; }
+.robot-area { height:215px; display:flex; align-items:center; justify-content:center; margin:20px 0; }
+.robot { position:relative; width:150px; height:160px; animation:float 3s ease-in-out infinite; }
 .robot-head {
-    position: absolute;
-    width: 125px;
-    height: 105px;
-    left: 12px;
-    top: 5px;
-    background: linear-gradient(145deg, #1ca879, #075238);
-    border: 3px solid #49dba6;
-    border-radius: 35px 35px 42px 42px;
-    box-shadow: 0 0 30px rgba(22, 210, 139, 0.3);
+ position:absolute; width:125px; height:105px; left:12px; top:5px;
+ background:linear-gradient(145deg,#1ca879,#075238); border:3px solid #49dba6;
+ border-radius:35px 35px 42px 42px; box-shadow:0 0 30px rgba(22,210,139,.3);
 }
-
-.robot-face {
-    position: absolute;
-    inset: 18px 13px;
-    background: #071b14;
-    border-radius: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 23px;
-}
-
-.eye {
-    width: 15px;
-    height: 20px;
-    background: #45ffc0;
-    border-radius: 50%;
-    box-shadow: 0 0 15px #45ffc0;
-    animation: blink 4s infinite;
-}
-
-.robot-ear {
-    position: absolute;
-    width: 13px;
-    height: 35px;
-    top: 40px;
-    background: #0b8259;
-    border: 2px solid #48dca6;
-    border-radius: 10px;
-}
-
-.left-ear { left: 0; }
-.right-ear { right: 0; }
-
-.robot-body {
-    position: absolute;
-    width: 105px;
-    height: 45px;
-    bottom: 0;
-    left: 22px;
-    background: linear-gradient(145deg, #16845c, #071b14);
-    border: 2px solid #37c995;
-    border-radius: 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.robot-body span {
-    color: white;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-}
-
-@keyframes blink {
-    0%, 45%, 50%, 100% { transform: scaleY(1); }
-    47%, 49% { transform: scaleY(0.1); }
-}
-
-/* WELCOME TEXT */
-
-h1 {
-    font-size: 27px;
-    margin: 12px 0;
-}
-
-.description {
-    color: #c2d7cc;
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-.ready {
-    color: #38d99e;
-    font-size: 18px;
-    font-weight: bold;
-    margin: 12px 0 25px;
-}
-
-.verify-title {
-    font-size: 16px;
-    margin-bottom: 17px;
-    color: #dcebe3;
-}
-
-/* BUTTONS */
-
+.robot-face { position:absolute; inset:18px 13px; background:#071b14; border-radius:25px;
+ display:flex; justify-content:center; align-items:center; gap:23px; }
+.eye { width:15px; height:20px; background:#45ffc0; border-radius:50%;
+ box-shadow:0 0 15px #45ffc0; animation:blink 4s infinite; }
+.robot-ear { position:absolute; width:13px; height:35px; top:40px; background:#0b8259;
+ border:2px solid #48dca6; border-radius:10px; }
+.left-ear { left:0; } .right-ear { right:0; }
+.robot-body { position:absolute; width:105px; height:45px; bottom:0; left:22px;
+ background:linear-gradient(145deg,#16845c,#071b14); border:2px solid #37c995;
+ border-radius:18px; display:flex; justify-content:center; align-items:center;
+ font-size:11px; font-weight:bold; letter-spacing:2px; }
+.robot-body span { color:white; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes blink { 0%,45%,50%,100%{transform:scaleY(1)} 47%,49%{transform:scaleY(.1)} }
+h1 { font-size:27px; margin:12px 0; }
+.description { color:#c2d7cc; font-size:15px; line-height:1.7; }
+.ready { color:#38d99e; font-size:18px; font-weight:bold; margin:12px 0 25px; }
+.verify-title { font-size:16px; margin-bottom:17px; color:#dcebe3; }
 .role-button {
-    width: 100%;
-    padding: 16px;
-    border-radius: 12px;
-    border: 1px solid #15976b;
-    background: #087f5b;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-bottom: 13px;
-    transition: 0.25s;
+ width:100%; padding:16px; border-radius:12px; border:1px solid #15976b;
+ background:#087f5b; color:white; font-size:16px; font-weight:bold; cursor:pointer;
+ margin-bottom:13px; transition:.25s;
 }
-
-.role-button:hover {
-    background: #0ca978;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(0, 200, 130, 0.2);
+.role-button:hover { background:#0ca978; transform:translateY(-2px); box-shadow:0 5px 20px rgba(0,200,130,.2); }
+.role-button.secondary { background:transparent; border:1px solid #49836b; }
+.role-button.secondary:hover { background:#174a36; }
+.status { display:none; padding:15px; margin-top:12px; border-radius:12px;
+ background:#123b2b; color:#a9f0ce; font-size:14px; line-height:1.6; }
+.footer { margin-top:25px; color:#789688; font-size:11px; }
+.panel { display:none; text-align:left; margin-top:18px; }
+.panel h2 { text-align:center; font-size:22px; margin:8px 0 12px; }
+.panel p { color:#c2d7cc; font-size:14px; line-height:1.6; text-align:center; margin-bottom:16px; }
+.field-label { display:block; color:#dcebe3; font-size:13px; margin:12px 0 7px; }
+.field {
+ width:100%; padding:14px; border-radius:10px; border:1px solid #49836b;
+ background:#071b14; color:white; font-size:16px; outline:none;
 }
-
-.role-button.secondary {
-    background: transparent;
-    border: 1px solid #49836b;
+.field:focus { border-color:#45ffc0; }
+.action {
+ width:100%; padding:14px; border:0; border-radius:10px; margin-top:14px;
+ background:#087f5b; color:white; font-weight:bold; font-size:15px; cursor:pointer;
 }
-
-.role-button.secondary:hover {
-    background: #174a36;
-}
-
-.status {
-    display: none;
-    padding: 15px;
-    margin-top: 12px;
-    border-radius: 12px;
-    background: #123b2b;
-    color: #a9f0ce;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.footer {
-    margin-top: 25px;
-    color: #789688;
-    font-size: 11px;
-}
-
-@media(max-width: 400px) {
-    .container { padding: 28px 18px; }
-    h1 { font-size: 23px; }
-}
+.action:disabled { opacity:.55; cursor:not-allowed; }
+.back { background:transparent; border:1px solid #49836b; }
+.notice { display:none; margin-top:12px; padding:12px; border-radius:10px;
+ background:#123b2b; color:#a9f0ce; font-size:13px; line-height:1.5; text-align:center; }
+.notice.error { background:#4a2020; color:#ffd1d1; }
+.small { font-size:11px!important; color:#91ad9f!important; margin-top:12px!important; }
+.dashboard { display:none; margin-top:20px; text-align:center; }
+@media(max-width:400px) { .container{padding:28px 18px} h1{font-size:23px} }
 </style>
 </head>
-
 <body>
-
 <div class="container">
+ <div id="welcome">
+  <div class="logo">CRAV<span>ORA</span></div>
+  <div class="tagline">EXECUTIVE CONTROL</div>
+  <div class="robot-area"><div class="robot">
+   <div class="robot-ear left-ear"></div><div class="robot-ear right-ear"></div>
+   <div class="robot-head"><div class="robot-face"><div class="eye"></div><div class="eye"></div></div></div>
+   <div class="robot-body"><span>CRAVORA</span></div>
+  </div></div>
+  <h1 id="greeting">Good morning, Founder!</h1>
+  <p class="description">Welcome to CRAVORA Executive Control.</p>
+  <div class="ready">Your command centre is ready.</div>
+  <div class="verify-title">Verify your account as:</div>
+  <button class="role-button" id="founderButton">Founder</button>
+  <button class="role-button secondary" id="cofounderButton">Co-founder</button>
+  <div class="status" id="roleStatus"></div>
+ </div>
 
-    <div class="logo">
-        CRAV<span>ORA</span>
-    </div>
+ <section class="panel" id="passwordPanel">
+  <h2>Verification 1</h2><p>Founder password authentication</p>
+  <label class="field-label" for="password">Password</label>
+  <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Enter founder password">
+  <button class="action" id="passwordButton">Verify password</button>
+  <button class="action back" data-back>Back</button>
+ </section>
 
-    <div class="tagline">
-        EXECUTIVE CONTROL
-    </div>
+ <section class="panel" id="otpPanel">
+  <h2>Verification 2</h2><p>A one-time password will be sent by SMS to your registered mobile number.</p>
+  <button class="action" id="sendOtpButton">Send SMS OTP</button>
+  <label class="field-label" for="otp">Enter 6-digit OTP</label>
+  <input class="field" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+  <button class="action" id="verifyOtpButton">Verify OTP</button>
+  <button class="action back" data-back>Back</button>
+ </section>
 
-    <!-- CRAVORA AI ROBOT -->
+ <section class="panel" id="biometricPanel">
+  <h2>Verification 3</h2><p>Verify using the fingerprint, face recognition or device PIN/passkey supported by your device.</p>
+  <button class="action" id="biometricButton">Continue with device verification</button>
+  <button class="action back" data-back>Back</button>
+  <p class="small">Your browser performs biometric verification. This page never receives fingerprint data.</p>
+ </section>
 
-    <div class="robot-area">
-        <div class="robot">
+ <section class="dashboard" id="dashboard">
+  <h2>Executive access verified</h2>
+  <p class="description">Welcome to CRAVORA Executive Control.</p>
+  <p class="ready">All three verification stages completed.</p>
+  <button class="action" id="logoutButton">Secure logout</button>
+ </section>
 
-            <div class="robot-ear left-ear"></div>
-            <div class="robot-ear right-ear"></div>
-
-            <div class="robot-head">
-                <div class="robot-face">
-                    <div class="eye"></div>
-                    <div class="eye"></div>
-                </div>
-            </div>
-
-            <div class="robot-body">
-                <span>CRAVORA</span>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- GREETING -->
-
-    <h1 id="greeting">Good morning, Founder!</h1>
-
-    <p class="description">
-        Welcome to CRAVORA Executive Control.
-    </p>
-
-    <div class="ready">
-        Your command centre is ready.
-    </div>
-
-    <!-- ACCOUNT VERIFICATION -->
-
-    <div class="verify-title">
-        Verify your account as:
-    </div>
-
-    <button class="role-button" onclick="selectRole('Founder')">
-        Founder
-    </button>
-
-    <button class="role-button secondary"
-            onclick="selectRole('Co-founder')">
-        Co-founder
-    </button>
-
-    <div class="status" id="status"></div>
-
-    <div class="footer">
-        SECURE EXECUTIVE ACCESS<br>
-        CRAVORA © 2026
-    </div>
-
+ <div class="notice" id="notice" role="status" aria-live="polite"></div>
+ <div class="footer">SECURE EXECUTIVE ACCESS<br>CRAVORA © 2026</div>
 </div>
+<script type="module">
+import { startAuthentication } from "https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13/+esm";
 
-<script>
-
-// Indian local time greeting
-
-function updateGreeting() {
-
-    const now = new Date();
-
-    const hour = Number(
-        new Intl.DateTimeFormat("en-IN", {
-            timeZone: "Asia/Kolkata",
-            hour: "numeric",
-            hourCycle: "h23"
-        }).format(now)
-    );
-
-    let greeting;
-
-    if (hour < 12) {
-        greeting = "Good morning, Founder!";
-    } 
-    else if (hour < 16) {
-        greeting = "Good afternoon, Founder!";
-    } 
-    else {
-        greeting = "Good evening, Founder!";
-    }
-
-    document.getElementById("greeting").textContent =
-        greeting;
+const API = "https://api.cravora.co.in"; // Change if your backend uses another URL.
+const $ = id => document.getElementById(id);
+const panels = ["passwordPanel","otpPanel","biometricPanel"];
+function showNotice(message, error=false) {
+ const n=$("notice"); n.textContent=message; n.classList.toggle("error",error); n.style.display="block";
 }
-
-// Role selection
-
-function selectRole(role) {
-
-    const status = document.getElementById("status");
-
-    status.style.display = "block";
-
-    status.textContent =
-        role + " selected. Your secure identity verification will begin here.";
-
+function clearNotice(){ $("notice").style.display="none"; }
+function showPanel(id) {
+ $("welcome").style.display="none"; $("dashboard").style.display="none";
+ panels.forEach(p=>$(p).style.display="none"); $(id).style.display="block"; clearNotice();
 }
+function showWelcome() {
+ $("welcome").style.display="block"; panels.forEach(p=>$(p).style.display="none");
+ $("dashboard").style.display="none"; clearNotice();
+}
+async function api(path, options={}) {
+ const response=await fetch(API+path,{...options,credentials:"include",
+  headers:{"Content-Type":"application/json",...(options.headers||{})}});
+ const data=await response.json().catch(()=>({message:"Unexpected server response"}));
+ if(!response.ok) throw new Error(data.message||"Request failed");
+ return data;
+}
+function setBusy(button,busy,label) { button.disabled=busy; if(busy) button.textContent="Please wait…"; else button.textContent=label; }
 
+function updateGreeting(){
+ const hour=Number(new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",hourCycle:"h23"}).format(new Date()));
+ $("greeting").textContent=hour<12?"Good morning, Founder!":hour<16?"Good afternoon, Founder!":"Good evening, Founder!";
+}
+$("founderButton").addEventListener("click",()=>showPanel("passwordPanel"));
+$("cofounderButton").addEventListener("click",()=>{
+ const s=$("roleStatus"); s.style.display="block";
+ s.textContent="Co-founder selected. Your secure identity verification will begin here.";
+});
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",showWelcome));
+
+$("passwordButton").addEventListener("click",async()=>{
+ const b=$("passwordButton"); setBusy(b,true,"Verify password");
+ try {
+  await api("/api/auth/password",{method:"POST",body:JSON.stringify({password:$("password").value})});
+  $("password").value=""; showPanel("otpPanel"); showNotice("Password verified. Continue with SMS OTP.");
+ } catch(e){showNotice(e.message,true);}
+ finally{setBusy(b,false,"Verify password");}
+});
+$("sendOtpButton").addEventListener("click",async()=>{
+ const b=$("sendOtpButton"); setBusy(b,true,"Send SMS OTP");
+ try { const d=await api("/api/auth/otp/request",{method:"POST",body:"{}"}); showNotice(d.message||"OTP sent to your registered mobile."); }
+ catch(e){showNotice(e.message,true);}
+ finally{setBusy(b,false,"Send SMS OTP");}
+});
+$("verifyOtpButton").addEventListener("click",async()=>{
+ const b=$("verifyOtpButton"); setBusy(b,true,"Verify OTP");
+ try {
+  await api("/api/auth/otp/verify",{method:"POST",body:JSON.stringify({otp:$("otp").value})});
+  $("otp").value=""; showPanel("biometricPanel"); showNotice("SMS OTP verified. Complete device verification.");
+ } catch(e){showNotice(e.message,true);}
+ finally{setBusy(b,false,"Verify OTP");}
+});
+$("biometricButton").addEventListener("click",async()=>{
+ const b=$("biometricButton"); setBusy(b,true,"Continue with device verification");
+ try {
+  const options=await api("/api/webauthn/authentication/options",{method:"POST",body:"{}"});
+  const credential=await startAuthentication({optionsJSON:options});
+  await api("/api/webauthn/authentication/verify",{method:"POST",body:JSON.stringify({response:credential})});
+  panels.forEach(p=>$(p).style.display="none"); $("welcome").style.display="none";
+  $("dashboard").style.display="block"; clearNotice();
+ } catch(e){showNotice(e.message||"Device verification failed.",true);}
+ finally{setBusy(b,false,"Continue with device verification");}
+});
+$("logoutButton").addEventListener("click",async()=>{
+ try {await api("/api/auth/logout",{method:"POST",body:"{}"});} catch(e){}
+ showWelcome(); $("password").value=""; $("otp").value="";
+});
 updateGreeting();
-
 </script>
-
 </body>
 </html>
