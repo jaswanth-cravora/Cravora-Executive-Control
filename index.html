@@ -533,4 +533,367 @@
 
     function getDefaultState() {
       return {
-        config
+        config: { commissionPct: 18, maintenance: false, customerBanner: "Free delivery on orders above ₹299 · Every Craving, Delivered", coFounderName: "Co-Founder" },
+        orders: [
+          { id: "CRV-10492", customer: "Aarav Sharma", restaurant: "Spice Route Kitchen", rider: "Kiran M.", amount: 640, payment: "PhonePe UPI", status: "Out for Delivery" },
+          { id: "CRV-10491", customer: "Sneha Rao", restaurant: "Coastal Curry House", rider: "Unassigned", amount: 1120, payment: "Google Pay", status: "Preparing" },
+          { id: "CRV-10490", customer: "Vikram Patel", restaurant: "Urban Tandoor", rider: "Ramesh K.", amount: 485, payment: "CRAVORA Wallet", status: "Delivered" }
+        ],
+        customers: [
+          { id: "CUS-201", name: "Aarav Sharma", email: "aarav@example.com", orders: 24, spent: 14200, status: "Active" },
+          { id: "CUS-202", name: "Priya Nair", email: "priya@example.com", orders: 9, spent: 4850, status: "Flagged" },
+          { id: "CUS-203", name: "Rohan Verma", email: "rohan@example.com", orders: 3, spent: 1420, status: "Active" }
+        ],
+        partners: [
+          { id: "PRT-091", name: "Madras Filter Café", docs: "FSSAI + GST", commission: 18, operating: "Open", status: "Pending Review" },
+          { id: "PRT-090", name: "Biryani Junction", docs: "GST Pending", commission: 20, operating: "Paused", status: "Pending Review" },
+          { id: "PRT-089", name: "Spice Route Kitchen", docs: "Verified", commission: 16, operating: "Open", status: "Approved" }
+        ],
+        delivery: [
+          { id: "DLV-401", name: "Kiran M.", status: "On Delivery", trips: 18, rating: "4.9 ★" },
+          { id: "DLV-402", name: "Ramesh K.", status: "Available", trips: 14, rating: "4.8 ★" },
+          { id: "DLV-403", name: "Deepak S.", status: "Available", trips: 11, rating: "4.7 ★" }
+        ],
+        menus: [
+          { id: "MNU-1", restaurant: "Spice Route Kitchen", item: "Hyderabadi Dum Biryani", price: 320, approved: true },
+          { id: "MNU-2", restaurant: "Coastal Curry House", item: "Malabar Prawn Curry", price: 460, approved: false },
+          { id: "MNU-3", restaurant: "Madras Filter Café", item: "Filter Kaapi & Ghee Roast", price: 190, approved: false }
+        ],
+        payments: [
+          { txn: "TXN-88291", order: "CRV-10492", method: "PhonePe UPI", amount: 640, status: "Captured" },
+          { txn: "TXN-88290", order: "CRV-10491", method: "Google Pay", amount: 1120, status: "Pending Settlement" }
+        ],
+        refunds: [{ id: "RFD-301", order: "CRV-10488", customer: "Rohan Verma", amount: 820, status: "Pending Review" }],
+        promos: [
+          { code: "CRAVORA50", offer: "₹50 Off above ₹299", active: true },
+          { code: "FIRSTFEAST", offer: "20% Off First Order", active: true }
+        ],
+        tickets: [{ id: "TKT-712", customer: "Priya Nair", topic: "Missing item", status: "Open" }],
+        audit: [{ time: new Date().toLocaleTimeString(), actor: "Admin Hub", action: "Initialized shared state across Customer, Partners & Delivery" }]
+      };
+    }
+
+    function loadState() {
+      const base = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const p = JSON.parse(raw);
+        return { ...base, ...p, config: { ...base.config, ...(p.config || {}) } };
+      } catch { return base; }
+    }
+
+    let STATE = loadState();
+    let configDirty = false;
+
+    function saveState(note) {
+      if (note) {
+        STATE.audit.unshift({ time: new Date().toLocaleTimeString(), actor: "Admin Control", action: note });
+        STATE.audit = STATE.audit.slice(0, 40);
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch {}
+      channel?.postMessage({ type: "STATE_UPDATED", at: Date.now() });
+      renderAll();
+    }
+
+    function resetSharedState() {
+      STATE = getDefaultState();
+      configDirty = false;
+      saveState("Reset shared platform state to defaults");
+      toast("Shared state reset across all 3 apps.");
+    }
+
+    function getTimeGreeting(date = new Date()) {
+      const h = date.getHours();
+      if (h >= 5 && h < 12) return "Good morning";
+      if (h >= 12 && h < 17) return "Good afternoon";
+      if (h >= 17 && h < 21) return "Good evening";
+      return "Good night";
+    }
+
+    function openGreeting(role) {
+      const now = new Date();
+      const isFounder = role === "founder";
+      const name = isFounder ? "T. Jaswanth Reddy" : STATE.config.coFounderName;
+      openModal(isFounder ? "Founder & Chief Executive Officer" : "Co-Founder · CRAVORA", `
+        <div class="greeting-hero">
+          <div class="greeting-kicker">CRAVORA Executive Greeting</div>
+          <div class="greeting-headline">${getTimeGreeting(now)}, ${name}!</div>
+          <div class="greeting-time">${now.toLocaleString()}</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="openGreeting('${isFounder ? "cofounder" : "founder"}')">
+          Switch to ${isFounder ? "Co-Founder" : "Founder"}
+        </button>`);
+    }
+
+    function openModal(title, html, footerHtml) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("modalFooter").innerHTML = footerHtml || `<button class="btn btn-secondary" onclick="closeModal()">Close</button>`;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+    function toast(msg) {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      document.getElementById("toastContainer").appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function badge(status) {
+      const s = String(status).toLowerCase();
+      if (["active", "approved", "delivered", "open", "captured", "settled", "available", "processed", "resolved"].some(k => s.includes(k))) return `<span class="badge badge-success">${status}</span>`;
+      if (["pending", "preparing", "out for delivery", "paused", "flagged", "offline"].some(k => s.includes(k))) return `<span class="badge badge-warning">${status}</span>`;
+      if (["cancelled", "rejected", "suspended", "maintenance"].some(k => s.includes(k))) return `<span class="badge badge-danger">${status}</span>`;
+      return `<span class="badge badge-neutral">${status}</span>`;
+    }
+
+    // Controls
+    function setPartnerStatus(id, status) { const p = STATE.partners.find(x => x.id === id); if (!p) return; p.status = status; saveState(`Partner ${p.name} → ${status}`); toast(`${p.name}: ${status}`); }
+    function togglePartnerOperating(id) { const p = STATE.partners.find(x => x.id === id); if (!p) return; p.operating = p.operating === "Open" ? "Paused" : "Open"; saveState(`${p.name} operating → ${p.operating}`); }
+    function setPartnerCommission(id, val) { const p = STATE.partners.find(x => x.id === id); if (!p) return; p.commission = Math.max(0, Math.min(50, Number(val) || 18)); saveState(`${p.name} commission → ${p.commission}%`); }
+    function cycleRiderStatus(id) {
+      const d = STATE.delivery.find(x => x.id === id); if (!d) return;
+      const order = ["Available", "On Delivery", "Offline"];
+      d.status = order[(order.indexOf(d.status) + 1) % order.length];
+      saveState(`Rider ${d.name} → ${d.status}`);
+    }
+    function approveMenuItem(id) { const m = STATE.menus.find(x => x.id === id); if (!m) return; m.approved = !m.approved; saveState(`Menu "${m.item}" → ${m.approved ? "Approved" : "Hidden"}`); }
+    function openAddMenuModal() {
+      openModal("Add Menu Item",
+        `<input class="input" id="newMenuRest" placeholder="Restaurant name" value="Spice Route Kitchen" />
+         <input class="input" id="newMenuItem" placeholder="Dish name" />
+         <input class="input" id="newMenuPrice" type="number" placeholder="Price (₹)" value="250" />`,
+        `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+         <button class="btn btn-primary" onclick="submitNewMenu()">Add &amp; Sync</button>`);
+    }
+    function submitNewMenu() {
+      const item = document.getElementById("newMenuItem").value.trim();
+      if (!item) return toast("Enter a dish name.");
+      STATE.menus.unshift({
+        id: "MNU-" + Date.now().toString().slice(-4),
+        restaurant: document.getElementById("newMenuRest").value.trim() || "Spice Route Kitchen",
+        item, price: Number(document.getElementById("newMenuPrice").value) || 250, approved: true
+      });
+      closeModal();
+      saveState(`Added menu item "${item}" to Customer App`);
+    }
+    function assignRider(orderId, rider) { const o = STATE.orders.find(x => x.id === orderId); if (!o) return; o.rider = rider; if (o.status === "Preparing" && rider !== "Unassigned") o.status = "Out for Delivery"; saveState(`Order ${orderId} → ${rider}`); }
+    function setOrderStatus(orderId, status) { const o = STATE.orders.find(x => x.id === orderId); if (!o) return; o.status = status; saveState(`Order ${orderId} → ${status}`); }
+    function toggleCustomerStatus(id) { const c = STATE.customers.find(x => x.id === id); if (!c) return; c.status = c.status === "Active" ? "Suspended" : "Active"; saveState(`Customer ${c.name} → ${c.status}`); }
+    function settlePayment(txn) { const p = STATE.payments.find(x => x.txn === txn); if (!p) return; p.status = "Settled"; saveState(`Settled payment ${txn}`); }
+    function decideRefund(id, status) { const r = STATE.refunds.find(x => x.id === id); if (!r) return; r.status = status; saveState(`Refund ${id} → ${status}`); }
+    function addPromo() {
+      const code = `CRAVORA${Math.floor(10 + Math.random() * 89)}`;
+      STATE.promos.unshift({ code, offer: "₹75 Off above ₹399", active: true });
+      saveState(`Published promo ${code}`);
+    }
+    function togglePromo(code) { const p = STATE.promos.find(x => x.code === code); if (!p) return; p.active = !p.active; saveState(`Promo ${code} → ${p.active ? "Active" : "Paused"}`); }
+    function deletePromo(code) { STATE.promos = STATE.promos.filter(x => x.code !== code); saveState(`Removed promo ${code}`); }
+    function openAddTicketModal() {
+      openModal("Log Support Ticket",
+        `<input class="input" id="tktCust" placeholder="Customer name" />
+         <input class="input" id="tktTopic" placeholder="Issue summary" />`,
+        `<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+         <button class="btn btn-primary" onclick="submitTicket()">Create Ticket</button>`);
+    }
+    function submitTicket() {
+      const customer = document.getElementById("tktCust").value.trim() || "Customer";
+      const topic = document.getElementById("tktTopic").value.trim() || "General inquiry";
+      STATE.tickets.unshift({ id: "TKT-" + Math.floor(720 + Math.random() * 200), customer, topic, status: "Open" });
+      closeModal(); saveState(`Opened ticket for ${customer}`);
+    }
+    function toggleTicket(id) { const t = STATE.tickets.find(x => x.id === id); if (!t) return; t.status = t.status === "Open" ? "Resolved" : "Open"; saveState(`Ticket ${id} → ${t.status}`); }
+    function clearAuditLogs() { STATE.audit = [{ time: new Date().toLocaleTimeString(), actor: "Admin Control", action: "Audit log cleared" }]; saveState(); toast("Audit logs cleared."); }
+    function simulateIncomingOrder() {
+      const id = `CRV-${Math.floor(10500 + Math.random() * 899)}`;
+      const names = ["Karthik R.", "Meera N.", "Siddharth K.", "Divya S."];
+      STATE.orders.unshift({ id, customer: names[Math.floor(Math.random() * names.length)], restaurant: "Spice Route Kitchen", rider: "Unassigned", amount: 540, payment: "PhonePe UPI", status: "Preparing" });
+      saveState(`Incoming order ${id} from www.cravora.co.in`);
+    }
+    function toggleMaintenance() { STATE.config.maintenance = !STATE.config.maintenance; saveState(`Maintenance → ${STATE.config.maintenance ? "ON" : "OFF"}`); }
+    function saveConfig() {
+      STATE.config.commissionPct = Number(document.getElementById("cfgCommission").value) || 18;
+      STATE.config.customerBanner = document.getElementById("cfgBanner").value.trim() || getDefaultState().config.customerBanner;
+      STATE.config.coFounderName = document.getElementById("cfgCoFounder").value.trim() || "Co-Founder";
+      configDirty = false;
+      saveState("Pushed global settings to all 3 apps");
+      toast("Settings synced.");
+    }
+    function exportSnapshotCsv() {
+      const lines = ["Order ID,Customer,Restaurant,Rider,Amount,Status", ...STATE.orders.map(o => `${o.id},"${o.customer}","${o.restaurant}","${o.rider}",${o.amount},${o.status}`)];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cravora-orders-snapshot.csv";
+      a.click();
+      toast("Downloaded CSV snapshot.");
+    }
+    function openCompanionTab(app) { const u = new URL(window.location.href); u.searchParams.set("app", app); window.open(u.toString(), "_blank", "noopener"); }
+
+    function navigateTo(sec) {
+      document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById(`view-${sec}`)?.classList.add("active");
+      document.querySelector(`.nav-item[data-section="${sec}"]`)?.classList.add("active");
+      document.getElementById("sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+
+    document.getElementById("sidebarNav").addEventListener("click", e => { const btn = e.target.closest(".nav-item"); if (btn) navigateTo(btn.dataset.section); });
+    document.getElementById("sidebarToggle").addEventListener("click", () => {
+      if (window.innerWidth <= 900) { document.getElementById("sidebar").classList.toggle("mobile-open"); document.getElementById("sidebarOverlay").classList.toggle("open"); }
+      else { document.getElementById("sidebar").classList.toggle("collapsed"); }
+    });
+    document.getElementById("sidebarOverlay").addEventListener("click", () => { document.getElementById("sidebar").classList.remove("mobile-open"); document.getElementById("sidebarOverlay").classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    function renderBarChart(id, labels, values) {
+      const el = document.getElementById(id); if (!el) return;
+      const max = Math.max(...values, 1), bw = 34, gap = 28, ch = 170, pad = 34, w = pad + labels.length * (bw + gap) + 16;
+      const bars = labels.map((l, i) => { const x = pad + i * (bw + gap); const h = Math.round((values[i] / max) * ch); return `<rect x="${x}" y="${ch - h + 12}" width="${bw}" height="${h}" rx="4" fill="#087f5b"/><text x="${x + bw / 2}" y="${ch + 30}" text-anchor="middle" font-size="11" fill="#6b7280">${l}</text>`; }).join("");
+      el.innerHTML = `<svg viewBox="0 0 ${w} ${ch + 40}"><line x1="${pad - 8}" y1="${ch + 12}" x2="${w}" y2="${ch + 12}" stroke="#e5e7eb"/>${bars}</svg>`;
+    }
+
+    function renderAll() {
+      const approvedMenus = STATE.menus.filter(m => m.approved);
+      const openPartners = STATE.partners.filter(p => p.operating === "Open");
+      const pendingPartners = STATE.partners.filter(p => p.status === "Pending Review");
+      const pendingRefunds = STATE.refunds.filter(r => r.status === "Pending Review");
+      const mult = Number(document.getElementById("overviewRange")?.value || 7) / 7;
+      const gmv = Math.round(STATE.orders.reduce((acc, o) => acc + (o.status !== "Cancelled" ? Number(o.amount) : 0), 0) * mult);
+
+      document.getElementById("navOrdersCount").textContent = STATE.orders.length;
+      document.getElementById("navPendingPartners").textContent = pendingPartners.length;
+      document.getElementById("navPendingRefunds").textContent = pendingRefunds.length;
+      document.getElementById("sidebarCoFounderName").textContent = STATE.config.coFounderName;
+
+      if (!configDirty) {
+        document.getElementById("cfgCommission").value = STATE.config.commissionPct;
+        document.getElementById("cfgBanner").value = STATE.config.customerBanner;
+        document.getElementById("cfgCoFounder").value = STATE.config.coFounderName;
+      }
+
+      document.getElementById("overviewKpis").innerHTML = [
+        ["Live Orders", Math.round(STATE.orders.length * mult), "Synced across 3 apps"],
+        ["GMV (Scaled)", `₹${gmv.toLocaleString()}`, `${STATE.config.commissionPct}% default comm.`],
+        ["Active Customers", STATE.customers.filter(c => c.status === "Active").length, `${STATE.customers.length} total`],
+        ["Open Restaurants", openPartners.length, `${pendingPartners.length} pending review`],
+        ["Live Menu Items", approvedMenus.length, `${STATE.menus.length} total catalog`]
+      ].map(([l, v, m]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-meta trend-up">${m}</div></div>`).join("");
+
+      const appsHtml = `
+        <div class="app-preview-card"><div class="app-preview-head"><strong>Customer App</strong><span class="app-preview-domain">www.cravora.co.in</span></div><div class="app-preview-body">
+          <div class="preview-row"><span>Banner</span><strong>${STATE.config.customerBanner.slice(0, 32)}...</strong></div>
+          <div class="preview-row"><span>Live Menu Items</span><strong>${approvedMenus.length}</strong></div>
+          <div class="preview-row"><span>Status</span>${badge(STATE.config.maintenance ? "Maintenance" : "Active")}</div>
+        </div></div>
+        <div class="app-preview-card"><div class="app-preview-head"><strong>Partners App</strong><span class="app-preview-domain">partners.cravora.co.in</span></div><div class="app-preview-body">
+          <div class="preview-row"><span>Approved Outlets</span><strong>${STATE.partners.filter(p => p.status === "Approved").length}</strong></div>
+          <div class="preview-row"><span>Pending KYC</span><strong>${pendingPartners.length}</strong></div>
+          <div class="preview-row"><span>Default Commission</span><strong>${STATE.config.commissionPct}%</strong></div>
+        </div></div>
+        <div class="app-preview-card"><div class="app-preview-head"><strong>Delivery App</strong><span class="app-preview-domain">delivery.cravora.co.in</span></div><div class="app-preview-body">
+          <div class="preview-row"><span>Active Dispatches</span><strong>${STATE.orders.filter(o => o.status === "Out for Delivery").length}</strong></div>
+          <div class="preview-row"><span>Available Riders</span><strong>${STATE.delivery.filter(d => d.status === "Available").length}</strong></div>
+          <div class="preview-row"><span>Unassigned</span><strong>${STATE.orders.filter(o => o.rider === "Unassigned").length}</strong></div>
+        </div></div>`;
+      document.getElementById("overviewAppCards").innerHTML = appsHtml;
+      document.getElementById("liveAppsGrid").innerHTML = appsHtml;
+
+      renderBarChart("ordersChart", ["Orders", "Partners", "Menus", "Riders", "Promos"], [
+        Math.round(STATE.orders.length * 40 * mult), STATE.partners.length * 35, approvedMenus.length * 50, STATE.delivery.length * 30, STATE.promos.filter(p => p.active).length * 45
+      ]);
+      renderBarChart("revenueChart", ["Customer", "Partners", "Delivery", "Promos"], [62, 18, 14, 6]);
+
+      document.getElementById("syncFeed").innerHTML = STATE.audit.slice(0, 6).map(a => `<li class="feed-item"><span class="feed-dot"></span><div><div class="feed-text">${a.action}</div><div class="feed-time">${a.time}</div></div></li>`).join("");
+
+      const q = (document.getElementById("orderSearch").value || "").toLowerCase();
+      const st = document.getElementById("orderStatusFilter").value;
+      const rows = STATE.orders.filter(o => (!st || o.status === st) && (`${o.id} ${o.customer} ${o.restaurant} ${o.rider}`.toLowerCase().includes(q)));
+      document.getElementById("ordersTableWrap").innerHTML = `<table><thead><tr><th>Order</th><th>Customer</th><th>Restaurant</th><th>Rider</th><th>Amount</th><th>Status</th><th>Control</th></tr></thead><tbody>${rows.map(o => `
+        <tr><td class="td-mono">${o.id}</td><td class="td-primary">${o.customer}</td><td>${o.restaurant}</td>
+        <td><select class="select" onchange="assignRider('${o.id}', this.value)">${["Unassigned", ...STATE.delivery.map(d => d.name)].map(r => `<option ${o.rider === r ? "selected" : ""}>${r}</option>`).join("")}</select></td>
+        <td class="td-primary">₹${o.amount}</td><td>${badge(o.status)}</td>
+        <td><select class="select" onchange="setOrderStatus('${o.id}', this.value)">${["Preparing", "Out for Delivery", "Delivered", "Cancelled"].map(s => `<option ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`;
+
+      document.getElementById("customersTableWrap").innerHTML = `<table><thead><tr><th>ID</th><th>Customer</th><th>Orders</th><th>Spent</th><th>Status</th><th>Control</th></tr></thead><tbody>${STATE.customers.map(c => `
+        <tr><td class="td-mono">${c.id}</td><td><div class="td-primary">${c.name}</div><div class="td-sub">${c.email}</div></td><td>${c.orders}</td><td>₹${c.spent}</td><td>${badge(c.status)}</td>
+        <td><button class="btn btn-secondary btn-sm" onclick="toggleCustomerStatus('${c.id}')">${c.status === "Active" ? "Suspend" : "Restore"}</button></td></tr>`).join("")}</tbody></table>`;
+
+      document.getElementById("partnersTableWrap").innerHTML = `<table><thead><tr><th>ID</th><th>Restaurant</th><th>Comm. %</th><th>Operating</th><th>Status</th><th>Control</th></tr></thead><tbody>${STATE.partners.map(p => `
+        <tr><td class="td-mono">${p.id}</td><td class="td-primary">${p.name}</td>
+        <td><input class="input" type="number" style="width:68px;" value="${p.commission}" onchange="setPartnerCommission('${p.id}', this.value)" /></td>
+        <td><button class="btn btn-secondary btn-sm" onclick="togglePartnerOperating('${p.id}')">${p.operating}</button></td>
+        <td>${badge(p.status)}</td>
+        <td><button class="btn btn-primary btn-sm" onclick="setPartnerStatus('${p.id}','Approved')">Approve</button> <button class="btn btn-danger btn-sm" onclick="setPartnerStatus('${p.id}','Rejected')">Reject</button></td></tr>`).join("")}</tbody></table>`;
+
+      const dq = (document.getElementById("deliverySearch")?.value || "").toLowerCase();
+      document.getElementById("deliveryTableWrap").innerHTML = `<table><thead><tr><th>ID</th><th>Partner</th><th>Status</th><th>Trips</th><th>Rating</th><th>Control</th></tr></thead><tbody>${STATE.delivery.filter(d => d.name.toLowerCase().includes(dq)).map(d => `
+        <tr><td class="td-mono">${d.id}</td><td class="td-primary">${d.name}</td><td>${badge(d.status)}</td><td>${d.trips}</td><td>${d.rating}</td>
+        <td><button class="btn btn-secondary btn-sm" onclick="cycleRiderStatus('${d.id}')">Cycle Status</button></td></tr>`).join("")}</tbody></table>`;
+
+      document.getElementById("menusTableWrap").innerHTML = `<table><thead><tr><th>Restaurant</th><th>Item</th><th>Price</th><th>Customer App</th><th>Control</th></tr></thead><tbody>${STATE.menus.map(m => `
+        <tr><td class="td-primary">${m.restaurant}</td><td>${m.item}</td><td>₹${m.price}</td><td>${badge(m.approved ? "Approved" : "Pending")}</td>
+        <td><button class="btn btn-primary btn-sm" onclick="approveMenuItem('${m.id}')">${m.approved ? "Hide" : "Approve Live"}</button></td></tr>`).join("")}</tbody></table>`;
+
+      const pf = document.getElementById("paymentFilter")?.value || "";
+      document.getElementById("paymentsTableWrap").innerHTML = `<table><thead><tr><th>Txn</th><th>Order</th><th>Method</th><th>Amount</th><th>Status</th><th>Control</th></tr></thead><tbody>${STATE.payments.filter(p => !pf || p.method === pf).map(p => `
+        <tr><td class="td-mono">${p.txn}</td><td class="td-mono">${p.order}</td><td>${p.method}</td><td>₹${p.amount}</td><td>${badge(p.status)}</td>
+        <td>${p.status === "Settled" ? "—" : `<button class="btn btn-primary btn-sm" onclick="settlePayment('${p.txn}')">Mark Settled</button>`}</td></tr>`).join("")}</tbody></table>`;
+
+      document.getElementById("refundsTableWrap").innerHTML = `<table><thead><tr><th>ID</th><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th><th>Control</th></tr></thead><tbody>${STATE.refunds.map(r => `
+        <tr><td class="td-mono">${r.id}</td><td class="td-mono">${r.order}</td><td>${r.customer}</td><td>₹${r.amount}</td><td>${badge(r.status)}</td>
+        <td>${r.status === "Processed" ? "—" : `<button class="btn btn-primary btn-sm" onclick="decideRefund('${r.id}','Processed')">Approve Refund</button>`}</td></tr>`).join("")}</tbody></table>`;
+
+      document.getElementById("marketingTableWrap").innerHTML = `<table><thead><tr><th>Code</th><th>Offer</th><th>Status</th><th>Control</th></tr></thead><tbody>${STATE.promos.map(p => `
+        <tr><td class="td-mono">${p.code}</td><td>${p.offer}</td><td>${badge(p.active ? "Active" : "Paused")}</td>
+        <td><button class="btn btn-secondary btn-sm" onclick="togglePromo('${p.code}')">${p.active ? "Pause" : "Activate"}</button> <button class="btn btn-danger btn-sm" onclick="deletePromo('${p.code}')">Delete</button></td></tr>`).join("")}</tbody></table>`;
+
+      document.getElementById("supportTableWrap").innerHTML = `<table><thead><tr><th>Ticket</th><th>Customer</th><th>Topic</th><th>Status</th><th>Control</th></tr></thead><tbody>${STATE.tickets.map(t => `
+        <tr><td class="td-mono">${t.id}</td><td>${t.customer}</td><td>${t.topic}</td><td>${badge(t.status)}</td>
+        <td><button class="btn btn-secondary btn-sm" onclick="toggleTicket('${t.id}')">${t.status === "Open" ? "Resolve" : "Reopen"}</button></td></tr>`).join("")}</tbody></table>`;
+
+      document.getElementById("auditTableWrap").innerHTML = `<table><thead><tr><th>Time</th><th>Actor</th><th>Action</th></tr></thead><tbody>${STATE.audit.map(a => `<tr><td class="td-mono">${a.time}</td><td>${a.actor}</td><td>${a.action}</td></tr>`).join("")}</tbody></table>`;
+    }
+
+    function renderCompanionIfRequested() {
+      const app = new URLSearchParams(window.location.search).get("app");
+      if (!["customer", "partners", "delivery"].includes(app)) return false;
+      document.getElementById("adminRoot").style.display = "none";
+      const root = document.getElementById("companionRoot");
+      root.style.display = "block";
+      const draw = () => {
+        const s = loadState();
+        root.innerHTML = `<div class="companion-shell"><div class="companion-banner"><div><div class="greeting-kicker">CRAVORA Live Companion · ${app.toUpperCase()}</div><h1 style="font-size:22px;margin-top:2px;">${app === "customer" ? "www.cravora.co.in" : app === "partners" ? "partners.cravora.co.in" : "delivery.cravora.co.in"}</h1></div><span class="sync-pill"><span class="sync-dot"></span>Auto-Synced with Admin</span></div>
+          ${s.config.maintenance ? `<div class="card"><div class="card-body" style="color:var(--danger);font-weight:700;">Platform is currently in Maintenance Mode.</div></div>` : ""}
+          <div class="card"><div class="card-header"><div class="card-title">Live Banner &amp; Commission</div></div><div class="card-body">${s.config.customerBanner} · Default Commission: <strong>${s.config.commissionPct}%</strong></div></div>
+          <div class="card"><div class="card-header"><div class="card-title">${app === "customer" ? "Approved Menu Catalog" : app === "partners" ? "Restaurant Onboarding & Status" : "Assigned Deliveries"}</div></div><div class="card-body">
+            ${app === "customer" ? s.menus.filter(m => m.approved).map(m => `<div class="preview-row"><span><strong>${m.item}</strong> · ${m.restaurant}</span><strong>₹${m.price}</strong></div>`).join("") : ""}
+            ${app === "partners" ? s.partners.map(p => `<div class="preview-row"><span><strong>${p.name}</strong> (${p.operating} · ${p.commission}%)</span>${badge(p.status)}</div>`).join("") : ""}
+            ${app === "delivery" ? s.orders.map(o => `<div class="preview-row"><span><strong>${o.id}</strong> · ${o.restaurant} → Rider: <strong>${o.rider}</strong></span>${badge(o.status)}</div>`).join("") : ""}
+          </div></div></div>`;
+      };
+      draw();
+      window.addEventListener("storage", e => { if (e.key === STORAGE_KEY) draw(); });
+      channel?.addEventListener("message", draw);
+      return true;
+    }
+
+    ["cfgCommission", "cfgBanner", "cfgCoFounder"].forEach(id => document.getElementById(id).addEventListener("input", () => { configDirty = true; }));
+    document.getElementById("orderSearch").addEventListener("input", renderAll);
+    document.getElementById("orderStatusFilter").addEventListener("change", renderAll);
+    document.getElementById("globalSearch").addEventListener("input", e => {
+      document.getElementById("orderSearch").value = e.target.value;
+      renderAll();
+    });
+    document.getElementById("globalSearch").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.value.trim()) navigateTo("orders"); });
+    window.addEventListener("storage", e => { if (e.key === STORAGE_KEY) { STATE = loadState(); renderAll(); } });
+    channel?.addEventListener("message", () => { STATE = loadState(); renderAll(); });
+
+    if (!renderCompanionIfRequested()) renderAll();
+  </script>
+</body>
+</html>
