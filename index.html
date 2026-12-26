@@ -21,7 +21,7 @@
       --bg-surface: #ffffff;
       --bg-sidebar: #0c0f0e;
       --bg-sidebar-hover: #171d1b;
-      --bg-sidebar-active: rgba(8, 127, 91, 0.22);
+      --bg-sidebar-active: rgba(8, 127, 91, 0.24);
 
       --border: #e5e7eb;
       --border-strong: #d1d5db;
@@ -86,7 +86,7 @@
     .sidebar.collapsed .nav-badge,
     .sidebar.collapsed .leadership-meta { display: none; }
 
-    .sidebar-nav { flex: 1; overflow-y: auto; padding: 12px 10px 16px; }
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 12px 10px 16px; scrollbar-width: thin; scrollbar-color: #242d29 transparent; }
     .nav-section-title {
       font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px;
       color: #6b7a74; padding: 14px 10px 6px;
@@ -103,7 +103,7 @@
       content: ""; position: absolute; left: -10px; top: 6px; bottom: 6px;
       width: 3px; border-radius: 0 3px 3px 0; background: #12b886;
     }
-    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-item svg { width: 17px; height: 17px; flex-shrink: 0; }
     .nav-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .nav-badge { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: #1f2926; color: #63e6be; }
     .nav-badge.warn { background: rgba(180, 83, 9, 0.25); color: #fcd34d; }
@@ -238,7 +238,7 @@
     .app-preview-head { background: #0c0f0e; color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
     .app-preview-domain { font-family: var(--mono); font-size: 11px; color: #63e6be; }
     .app-preview-body { padding: 14px; font-size: 12.5px; display: flex; flex-direction: column; gap: 8px; }
-    .preview-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: var(--radius-sm); background: #f9fafb; border: 1px solid #eef0f2; }
+    .preview-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: var(--radius-sm); background: #f9fafb; border: 1px solid #eef0f2; gap: 8px; }
 
     .chart-box { width: 100%; height: 220px; }
     .chart-box svg { width: 100%; height: 100%; display: block; }
@@ -307,26 +307,72 @@
 
       <nav class="sidebar-nav" id="sidebarNav">
         <div class="nav-section-title">Central Control</div>
-        <button class="nav-item active" data-section="overview"><span class="nav-label">Overview Dashboard</span></button>
-        <button class="nav-item" data-section="live-apps"><span class="nav-label">Live Apps Sync</span><span class="nav-badge">3 Apps</span></button>
-        <button class="nav-item" data-section="orders"><span class="nav-label">Order Management</span><span class="nav-badge" id="navOrdersCount">0</span></button>
-        <button class="nav-item" data-section="customers"><span class="nav-label">Customer Management</span></button>
+        <button class="nav-item active" data-section="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span class="nav-label">Overview Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="live-apps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="nav-label">Live Apps Sync</span>
+          <span class="nav-badge">3 Apps</span>
+        </button>
+        <button class="nav-item" data-section="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+          <span class="nav-label">Order Management</span>
+          <span class="nav-badge" id="navOrdersCount">3</span>
+        </button>
+        <button class="nav-item" data-section="customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span class="nav-label">Customer Management</span>
+        </button>
 
         <div class="nav-section-title">Partners &amp; Fleet</div>
-        <button class="nav-item" data-section="partnerships"><span class="nav-label">Restaurant Partnerships</span><span class="nav-badge warn" id="navPendingPartners">0</span></button>
-        <button class="nav-item" data-section="delivery"><span class="nav-label">Delivery Partner Mgmt</span></button>
-        <button class="nav-item" data-section="menus"><span class="nav-label">Restaurant &amp; Menu Mgmt</span></button>
+        <button class="nav-item" data-section="partnerships">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span class="nav-label">Restaurant Partnerships</span>
+          <span class="nav-badge warn" id="navPendingPartners">2</span>
+        </button>
+        <button class="nav-item" data-section="delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
+          <span class="nav-label">Delivery Partner Mgmt</span>
+        </button>
+        <button class="nav-item" data-section="menus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/></svg>
+          <span class="nav-label">Restaurant &amp; Menu Mgmt</span>
+        </button>
 
         <div class="nav-section-title">Finance &amp; Growth</div>
-        <button class="nav-item" data-section="payments"><span class="nav-label">Payments &amp; Settlements</span></button>
-        <button class="nav-item" data-section="refunds"><span class="nav-label">Refund Management</span><span class="nav-badge warn" id="navPendingRefunds">0</span></button>
-        <button class="nav-item" data-section="marketing"><span class="nav-label">Marketing &amp; Promotions</span></button>
-        <button class="nav-item" data-section="support"><span class="nav-label">Customer Support</span></button>
-        <button class="nav-item" data-section="analytics"><span class="nav-label">Analytics &amp; Reports</span></button>
+        <button class="nav-item" data-section="payments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span class="nav-label">Payments &amp; Settlements</span>
+        </button>
+        <button class="nav-item" data-section="refunds">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="nav-label">Refund Management</span>
+          <span class="nav-badge warn" id="navPendingRefunds">1</span>
+        </button>
+        <button class="nav-item" data-section="marketing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/></svg>
+          <span class="nav-label">Marketing &amp; Promotions</span>
+        </button>
+        <button class="nav-item" data-section="support">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-label">Customer Support</span>
+        </button>
+        <button class="nav-item" data-section="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="nav-label">Analytics &amp; Reports</span>
+        </button>
 
         <div class="nav-section-title">System</div>
-        <button class="nav-item" data-section="settings"><span class="nav-label">Platform Settings</span></button>
-        <button class="nav-item" data-section="audit"><span class="nav-label">Audit Logs</span></button>
+        <button class="nav-item" data-section="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="nav-label">Platform Settings</span>
+        </button>
+        <button class="nav-item" data-section="audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="nav-label">Audit Logs</span>
+        </button>
       </nav>
 
       <div class="sidebar-leadership">
@@ -548,66 +594,85 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
-    const STORAGE_KEY = "cravora_shared_platform_v1";
+    const STORAGE_KEY = "cravora_shared_platform_v2";
     const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("cravora_platform_sync") : null;
 
-    const DEFAULT_STATE = {
-      config: {
-        commissionPct: 18,
-        maintenance: false,
-        customerBanner: "Free delivery on orders above ₹299 · Every Craving, Delivered",
-        coFounderName: "Co-Founder"
-      },
-      orders: [
-        { id: "CRV-10492", customer: "Aarav Sharma", restaurant: "Spice Route Kitchen", rider: "Kiran M.", amount: 640, payment: "PhonePe UPI", status: "Out for Delivery" },
-        { id: "CRV-10491", customer: "Sneha Rao", restaurant: "Coastal Curry House", rider: "Unassigned", amount: 1120, payment: "Google Pay", status: "Preparing" },
-        { id: "CRV-10490", customer: "Vikram Patel", restaurant: "Urban Tandoor", rider: "Ramesh K.", amount: 485, payment: "CRAVORA Wallet", status: "Delivered" }
-      ],
-      customers: [
-        { id: "CUS-201", name: "Aarav Sharma", email: "aarav@example.com", orders: 24, spent: 14200, status: "Active" },
-        { id: "CUS-202", name: "Priya Nair", email: "priya@example.com", orders: 9, spent: 4850, status: "Flagged" },
-        { id: "CUS-203", name: "Rohan Verma", email: "rohan@example.com", orders: 3, spent: 1420, status: "Active" }
-      ],
-      partners: [
-        { id: "PRT-091", name: "Madras Filter Café", docs: "FSSAI + GST", commission: 18, operating: "Open", status: "Pending Review" },
-        { id: "PRT-090", name: "Biryani Junction", docs: "GST Pending", commission: 20, operating: "Paused", status: "Pending Review" },
-        { id: "PRT-089", name: "Spice Route Kitchen", docs: "Verified", commission: 16, operating: "Open", status: "Approved" }
-      ],
-      delivery: [
-        { id: "DLV-401", name: "Kiran M.", status: "On Delivery", trips: 18, rating: "4.9 ★" },
-        { id: "DLV-402", name: "Ramesh K.", status: "Available", trips: 14, rating: "4.8 ★" },
-        { id: "DLV-403", name: "Deepak S.", status: "Available", trips: 11, rating: "4.7 ★" }
-      ],
-      menus: [
-        { id: "MNU-1", restaurant: "Spice Route Kitchen", item: "Hyderabadi Dum Biryani", price: 320, approved: true },
-        { id: "MNU-2", restaurant: "Coastal Curry House", item: "Malabar Prawn Curry", price: 460, approved: false },
-        { id: "MNU-3", restaurant: "Madras Filter Café", item: "Filter Kaapi & Ghee Roast", price: 190, approved: false }
-      ],
-      payments: [
-        { txn: "TXN-88291", order: "CRV-10492", method: "PhonePe UPI", amount: 640, status: "Captured" },
-        { txn: "TXN-88290", order: "CRV-10491", method: "Google Pay", amount: 1120, status: "Pending Settlement" }
-      ],
-      refunds: [
-        { id: "RFD-301", order: "CRV-10488", customer: "Rohan Verma", amount: 820, status: "Pending Review" }
-      ],
-      promos: [
-        { code: "CRAVORA50", offer: "₹50 Off above ₹299", active: true },
-        { code: "FIRSTFEAST", offer: "20% Off First Order", active: true }
-      ],
-      tickets: [
-        { id: "TKT-712", customer: "Priya Nair", topic: "Missing item", status: "Open" }
-      ],
-      audit: [
-        { time: new Date().toLocaleTimeString(), actor: "Admin Hub", action: "Initialized shared state across Customer, Partners & Delivery" }
-      ]
-    };
+    function getDefaultState() {
+      return {
+        config: {
+          commissionPct: 18,
+          maintenance: false,
+          customerBanner: "Free delivery on orders above ₹299 · Every Craving, Delivered",
+          coFounderName: "Co-Founder"
+        },
+        orders: [
+          { id: "CRV-10492", customer: "Aarav Sharma", restaurant: "Spice Route Kitchen", rider: "Kiran M.", amount: 640, payment: "PhonePe UPI", status: "Out for Delivery" },
+          { id: "CRV-10491", customer: "Sneha Rao", restaurant: "Coastal Curry House", rider: "Unassigned", amount: 1120, payment: "Google Pay", status: "Preparing" },
+          { id: "CRV-10490", customer: "Vikram Patel", restaurant: "Urban Tandoor", rider: "Ramesh K.", amount: 485, payment: "CRAVORA Wallet", status: "Delivered" }
+        ],
+        customers: [
+          { id: "CUS-201", name: "Aarav Sharma", email: "aarav@example.com", orders: 24, spent: 14200, status: "Active" },
+          { id: "CUS-202", name: "Priya Nair", email: "priya@example.com", orders: 9, spent: 4850, status: "Flagged" },
+          { id: "CUS-203", name: "Rohan Verma", email: "rohan@example.com", orders: 3, spent: 1420, status: "Active" }
+        ],
+        partners: [
+          { id: "PRT-091", name: "Madras Filter Café", docs: "FSSAI + GST", commission: 18, operating: "Open", status: "Pending Review" },
+          { id: "PRT-090", name: "Biryani Junction", docs: "GST Pending", commission: 20, operating: "Paused", status: "Pending Review" },
+          { id: "PRT-089", name: "Spice Route Kitchen", docs: "Verified", commission: 16, operating: "Open", status: "Approved" }
+        ],
+        delivery: [
+          { id: "DLV-401", name: "Kiran M.", status: "On Delivery", trips: 18, rating: "4.9 ★" },
+          { id: "DLV-402", name: "Ramesh K.", status: "Available", trips: 14, rating: "4.8 ★" },
+          { id: "DLV-403", name: "Deepak S.", status: "Available", trips: 11, rating: "4.7 ★" }
+        ],
+        menus: [
+          { id: "MNU-1", restaurant: "Spice Route Kitchen", item: "Hyderabadi Dum Biryani", price: 320, approved: true },
+          { id: "MNU-2", restaurant: "Coastal Curry House", item: "Malabar Prawn Curry", price: 460, approved: false },
+          { id: "MNU-3", restaurant: "Madras Filter Café", item: "Filter Kaapi & Ghee Roast", price: 190, approved: false }
+        ],
+        payments: [
+          { txn: "TXN-88291", order: "CRV-10492", method: "PhonePe UPI", amount: 640, status: "Captured" },
+          { txn: "TXN-88290", order: "CRV-10491", method: "Google Pay", amount: 1120, status: "Pending Settlement" }
+        ],
+        refunds: [
+          { id: "RFD-301", order: "CRV-10488", customer: "Rohan Verma", amount: 820, status: "Pending Review" }
+        ],
+        promos: [
+          { code: "CRAVORA50", offer: "₹50 Off above ₹299", active: true },
+          { code: "FIRSTFEAST", offer: "20% Off First Order", active: true }
+        ],
+        tickets: [
+          { id: "TKT-712", customer: "Priya Nair", topic: "Missing item", status: "Open" }
+        ],
+        audit: [
+          { time: new Date().toLocaleTimeString(), actor: "Admin Hub", action: "Initialized shared state across Customer, Partners & Delivery" }
+        ]
+      };
+    }
 
     function loadState() {
+      const base = getDefaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : structuredClone(DEFAULT_STATE);
-      } catch {
-        return structuredClone(DEFAULT_STATE);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          config: { ...base.config, ...(parsed.config || {}) },
+          orders: Array.isArray(parsed.orders) && parsed.orders.length ? parsed.orders : base.orders,
+          customers: Array.isArray(parsed.customers) ? parsed.customers : base.customers,
+          partners: Array.isArray(parsed.partners) ? parsed.partners : base.partners,
+          delivery: Array.isArray(parsed.delivery) ? parsed.delivery : base.delivery,
+          menus: Array.isArray(parsed.menus) ? parsed.menus : base.menus,
+          payments: Array.isArray(parsed.payments) ? parsed.payments : base.payments,
+          refunds: Array.isArray(parsed.refunds) ? parsed.refunds : base.refunds,
+          promos: Array.isArray(parsed.promos) ? parsed.promos : base.promos,
+          tickets: Array.isArray(parsed.tickets) ? parsed.tickets : base.tickets,
+          audit: Array.isArray(parsed.audit) ? parsed.audit : base.audit
+        };
+      } catch (e) {
+        return base;
       }
     }
 
@@ -618,20 +683,24 @@
         STATE.audit.unshift({ time: new Date().toLocaleTimeString(), actor: "Admin Control", action: actionNote });
         STATE.audit = STATE.audit.slice(0, 30);
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
-      channel?.postMessage({ type: "STATE_UPDATED", at: Date.now(), note: actionNote });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      } catch (e) {}
+      if (channel) {
+        channel.postMessage({ type: "STATE_UPDATED", at: Date.now(), note: actionNote });
+      }
       renderAll();
     }
 
     function resetSharedState() {
-      STATE = structuredClone(DEFAULT_STATE);
+      STATE = getDefaultState();
       saveState("Reset shared platform state to defaults");
       toast("Shared state reset across all 3 apps.");
     }
 
     // Time-based Greeting for Founder & Co-Founder
-    function getTimeGreeting(date = new Date()) {
-      const h = date.getHours();
+    function getTimeGreeting(date) {
+      const h = (date || new Date()).getHours();
       if (h >= 5 && h < 12) return "Good morning";
       if (h >= 12 && h < 17) return "Good afternoon";
       if (h >= 17 && h < 21) return "Good evening";
@@ -658,7 +727,10 @@
         </div>`;
       document.getElementById("modalBackdrop").classList.add("open");
     }
-    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
 
     function toast(msg) {
       const el = document.createElement("div");
@@ -670,9 +742,15 @@
 
     function badge(status) {
       const s = String(status).toLowerCase();
-      if (["active", "approved", "delivered", "open", "captured", "available", "processed"].some(k => s.includes(k))) return `<span class="badge badge-success">${status}</span>`;
-      if (["pending", "preparing", "out for delivery", "paused", "flagged"].some(k => s.includes(k))) return `<span class="badge badge-warning">${status}</span>`;
-      if (["cancelled", "rejected", "suspended"].some(k => s.includes(k))) return `<span class="badge badge-danger">${status}</span>`;
+      if (["active", "approved", "delivered", "open", "captured", "available", "processed"].some(k => s.includes(k))) {
+        return `<span class="badge badge-success">${status}</span>`;
+      }
+      if (["pending", "preparing", "out for delivery", "paused", "flagged"].some(k => s.includes(k))) {
+        return `<span class="badge badge-warning">${status}</span>`;
+      }
+      if (["cancelled", "rejected", "suspended", "maintenance"].some(k => s.includes(k))) {
+        return `<span class="badge badge-danger">${status}</span>`;
+      }
       return `<span class="badge badge-neutral">${status}</span>`;
     }
 
@@ -705,7 +783,7 @@
       const o = STATE.orders.find(x => x.id === orderId);
       if (!o) return;
       o.rider = rider;
-      if (o.status === "Preparing") o.status = "Out for Delivery";
+      if (o.status === "Preparing" && rider !== "Unassigned") o.status = "Out for Delivery";
       saveState(`Order ${orderId} assigned to ${rider} (synced to delivery.cravora.co.in)`);
       toast(`${orderId} assigned to ${rider}`);
     }
@@ -730,7 +808,7 @@
       const r = STATE.refunds.find(x => x.id === id);
       if (!r) return;
       r.status = status;
-      saveState(`Refund ${id} (${r.amount}) → ${status}`);
+      saveState(`Refund ${id} (₹${r.amount}) → ${status}`);
       toast(`Refund ${id} → ${status}`);
     }
 
@@ -743,8 +821,10 @@
 
     function simulateIncomingOrder() {
       const id = `CRV-${Math.floor(10500 + Math.random() * 899)}`;
+      const names = ["Karthik R.", "Meera N.", "Siddharth K.", "Divya S."];
+      const cust = names[Math.floor(Math.random() * names.length)];
       STATE.orders.unshift({
-        id, customer: "New Customer", restaurant: "Spice Route Kitchen",
+        id, customer: cust, restaurant: "Spice Route Kitchen",
         rider: "Unassigned", amount: 540, payment: "PhonePe UPI", status: "Preparing"
       });
       saveState(`Incoming customer order ${id} received from www.cravora.co.in`);
@@ -759,7 +839,7 @@
 
     function saveConfig() {
       STATE.config.commissionPct = Number(document.getElementById("cfgCommission").value) || 18;
-      STATE.config.customerBanner = document.getElementById("cfgBanner").value.trim() || DEFAULT_STATE.config.customerBanner;
+      STATE.config.customerBanner = document.getElementById("cfgBanner").value.trim() || getDefaultState().config.customerBanner;
       STATE.config.coFounderName = document.getElementById("cfgCoFounder").value.trim() || "Co-Founder";
       saveState("Updated global commission, banner & Co-Founder name");
       toast("Settings synced to all apps.");
@@ -775,8 +855,10 @@
     function navigateTo(sec) {
       document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      document.getElementById(`view-${sec}`)?.classList.add("active");
-      document.querySelector(`.nav-item[data-section="${sec}"]`)?.classList.add("active");
+      const target = document.getElementById(`view-${sec}`);
+      if (target) target.classList.add("active");
+      const navBtn = document.querySelector(`.nav-item[data-section="${sec}"]`);
+      if (navBtn) navBtn.classList.add("active");
       document.getElementById("sidebar").classList.remove("mobile-open");
       document.getElementById("sidebarOverlay").classList.remove("open");
     }
@@ -785,6 +867,7 @@
       const btn = e.target.closest(".nav-item");
       if (btn) navigateTo(btn.dataset.section);
     });
+
     document.getElementById("sidebarToggle").addEventListener("click", () => {
       if (window.innerWidth <= 900) {
         document.getElementById("sidebar").classList.toggle("mobile-open");
@@ -793,12 +876,19 @@
         document.getElementById("sidebar").classList.toggle("collapsed");
       }
     });
+
     document.getElementById("sidebarOverlay").addEventListener("click", () => {
       document.getElementById("sidebar").classList.remove("mobile-open");
       document.getElementById("sidebarOverlay").classList.remove("open");
     });
 
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
     function renderBarChart(id, labels, values) {
+      const el = document.getElementById(id);
+      if (!el) return;
       const max = Math.max(...values, 1);
       const bw = 34, gap = 28, ch = 170, pad = 34;
       const w = pad + labels.length * (bw + gap) + 16;
@@ -807,7 +897,7 @@
         const h = Math.round((values[i] / max) * ch);
         return `<rect x="${x}" y="${ch - h + 12}" width="${bw}" height="${h}" rx="4" fill="#087f5b"/><text x="${x + bw / 2}" y="${ch + 30}" text-anchor="middle" font-size="11" fill="#6b7280">${l}</text>`;
       }).join("");
-      document.getElementById(id).innerHTML = `<svg viewBox="0 0 ${w} ${ch + 40}"><line x1="${pad - 8}" y1="${ch + 12}" x2="${w}" y2="${ch + 12}" stroke="#e5e7eb"/>${bars}</svg>`;
+      el.innerHTML = `<svg viewBox="0 0 ${w} ${ch + 40}"><line x1="${pad - 8}" y1="${ch + 12}" x2="${w}" y2="${ch + 12}" stroke="#e5e7eb"/>${bars}</svg>`;
     }
 
     function renderAll() {
@@ -839,9 +929,9 @@
         <div class="app-preview-card">
           <div class="app-preview-head"><strong>Customer App</strong><span class="app-preview-domain">www.cravora.co.in</span></div>
           <div class="app-preview-body">
-            <div class="preview-row"><span>Banner</span><strong>${STATE.config.customerBanner.slice(0, 34)}...</strong></div>
+            <div class="preview-row"><span>Banner</span><strong>${STATE.config.customerBanner.slice(0, 32)}...</strong></div>
             <div class="preview-row"><span>Live Menu Items</span><strong>${approvedMenus.length}</strong></div>
-            <div class="preview-row"><span>Maintenance</span>${badge(STATE.config.maintenance ? "Maintenance" : "Active")}</div>
+            <div class="preview-row"><span>Status</span>${badge(STATE.config.maintenance ? "Maintenance" : "Active")}</div>
           </div>
         </div>
         <div class="app-preview-card">
@@ -872,7 +962,7 @@
         <li class="feed-item"><span class="feed-dot"></span><div><div class="feed-text">${a.action}</div><div class="feed-time">${a.time}</div></div></li>`).join("");
 
       // Orders
-      const q = document.getElementById("orderSearch").value.toLowerCase();
+      const q = (document.getElementById("orderSearch").value || "").toLowerCase();
       const st = document.getElementById("orderStatusFilter").value;
       const rows = STATE.orders.filter(o => (!st || o.status === st) && (`${o.id} ${o.customer} ${o.restaurant}`.toLowerCase().includes(q)));
       document.getElementById("ordersTableWrap").innerHTML = `<table><thead><tr><th>Order</th><th>Customer</th><th>Restaurant</th><th>Rider</th><th>Amount</th><th>Status</th><th>Control</th></tr></thead><tbody>${rows.map(o => `
@@ -958,7 +1048,7 @@
       };
       draw();
       window.addEventListener("storage", e => { if (e.key === STORAGE_KEY) draw(); });
-      channel?.addEventListener("message", draw);
+      if (channel) channel.addEventListener("message", draw);
       return true;
     }
 
@@ -972,7 +1062,7 @@
       }
     });
     window.addEventListener("storage", e => { if (e.key === STORAGE_KEY) { STATE = loadState(); renderAll(); } });
-    channel?.addEventListener("message", () => { STATE = loadState(); renderAll(); });
+    if (channel) channel.addEventListener("message", () => { STATE = loadState(); renderAll(); });
 
     if (!renderCompanionIfRequested()) {
       renderAll();
